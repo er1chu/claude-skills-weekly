@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.claude.monday</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/zsh</string>
+		<!-- TODO: customize - Update path to where you placed the script -->
+		<string>/Users/YOUR_USERNAME/.claude/scripts/monday.sh</string>
+	</array>
+
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>1</integer>
+		<key>Hour</key>
+		<integer>6</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+	</dict>
+
+	<key>StandardOutPath</key>
+	<!-- TODO: customize - Update path -->
+	<string>/Users/YOUR_USERNAME/claude-logs/monday-stdout.log</string>
+
+	<key>StandardErrorPath</key>
+	<!-- TODO: customize - Update path -->
+	<string>/Users/YOUR_USERNAME/claude-logs/monday-stderr.log</string>
+
+	<key>RunAtLoad</key>
+	<false/>
+
+	<key>Nice</key>
+	<integer>10</integer>
+</dict>
+</plist>

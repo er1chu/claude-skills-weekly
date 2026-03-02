@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "gworkspace-mcp": {
+      "_comment": "Google Workspace: Gmail, Calendar, Drive. Required for daily-roundup, monday, week-prep.",
+      "_install": "See https://github.com/nickarail/gworkspace-mcp for setup instructions.",
+      "command": "npx",
+      "args": ["-y", "gworkspace-mcp"]
+    },
+    "playground-slack-mcp": {
+      "_comment": "Slack: messages, search, status. Required for daily-roundup, friday, 1-1-prep.",
+      "_install": "See https://github.com/nickarail/playground-slack-mcp for setup instructions.",
+      "command": "npx",
+      "args": ["-y", "playground-slack-mcp"]
+    },
+    "qmd": {
+      "_comment": "Local semantic search over markdown files. Used by week-prep, 1-1-prep, decision-extractor.",
+      "_install": "bun install -g qmd",
+      "command": "qmd",
+      "args": ["mcp"]
+    }
+  }
+}

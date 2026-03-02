@@ -1,0 +1,21 @@
+# qmd configuration
+# Location: ~/.config/qmd/index.yml
+# Install: bun install -g qmd
+# Docs: https://github.com/nickarail/qmd
+
+collections:
+  vault:
+    # TODO: customize - Set to your vault/notes directory
+    path: /Users/YOUR_USERNAME/Documents/my-vault
+    pattern: "**/*.md"
+    context:
+      # Context descriptions help qmd's re-ranker understand document purpose.
+      # Customize these to match your vault structure.
+      "/": "Personal knowledge base with weekly reports, meeting notes, project pages, and reference docs."
+      # TODO: customize - Add context for your year folders
+      "/2025": "2025 weekly folders with meeting notes, weekly reports, and artifacts"
+      "/2026": "2026 weekly folders with meeting notes, weekly reports, and artifacts"
+      "/projects": "Long-running project pages with status tracking, decision logs, and milestones"
+      "/people": "Notes on collaborators: roles, interaction history, communication preferences"
+      "/reference": "Reference documents, dashboards, and indexes"
+      "/templates": "Reusable note templates for meetings, weekly reports, projects, and people"
