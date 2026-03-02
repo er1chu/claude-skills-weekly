@@ -2,13 +2,13 @@
   "mcpServers": {
     "gworkspace-mcp": {
       "_comment": "Google Workspace: Gmail, Calendar, Drive. Required for daily-roundup, monday, week-prep.",
-      "_install": "See https://github.com/nickarail/gworkspace-mcp for setup instructions.",
+      "_install": "TODO: customize - Configure Google Workspace MCP server for your setup.",
       "command": "npx",
       "args": ["-y", "gworkspace-mcp"]
     },
     "playground-slack-mcp": {
       "_comment": "Slack: messages, search, status. Required for daily-roundup, friday, 1-1-prep.",
-      "_install": "See https://github.com/nickarail/playground-slack-mcp for setup instructions.",
+      "_install": "TODO: customize - Configure Slack MCP server for your setup.",
       "command": "npx",
       "args": ["-y", "playground-slack-mcp"]
     },

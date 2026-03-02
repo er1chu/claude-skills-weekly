@@ -1,7 +1,7 @@
 # qmd configuration
 # Location: ~/.config/qmd/index.yml
 # Install: bun install -g qmd
-# Docs: https://github.com/nickarail/qmd
+# Docs: https://github.com/tobi/qmd
 
 collections:
   vault:

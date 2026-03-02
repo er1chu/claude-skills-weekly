@@ -30,9 +30,9 @@ Skills degrade gracefully when MCP servers are unavailable. Each section that de
 
 | MCP Server | What It Provides | Used By |
 |------------|-----------------|---------|
-| [gworkspace-mcp](https://github.com/nickarail/gworkspace-mcp) | Gmail, Google Calendar, Google Drive | daily-roundup, monday, week-prep |
-| [playground-slack-mcp](https://github.com/nickarail/playground-slack-mcp) | Slack messages, search, status | daily-roundup, friday, 1-1-prep, decision-extractor |
-| [qmd](https://github.com/nickarail/qmd) | Local semantic search over markdown | week-prep, 1-1-prep |
+| gworkspace-mcp | Gmail, Google Calendar, Google Drive | daily-roundup, monday, week-prep |
+| playground-slack-mcp | Slack messages, search, status | daily-roundup, friday, 1-1-prep, decision-extractor |
+| [qmd](https://github.com/tobi/qmd) | Local semantic search over markdown | week-prep, 1-1-prep |
 
 See `examples/mcp-config.json` for a sample `.mcp.json` configuration.
 
@@ -148,7 +148,7 @@ Scans notes and optionally Slack for decisions that should be logged:
 
 ## qmd (Local Semantic Search)
 
-[qmd](https://github.com/nickarail/qmd) is a local search engine for markdown files. It runs entirely on-device with local models: BM25 keyword search, vector similarity search, and hybrid re-ranking.
+[qmd](https://github.com/tobi/qmd) is a local search engine for markdown files. It runs entirely on-device with local models: BM25 keyword search, vector similarity search, and hybrid re-ranking.
 
 Skills like `/1-1-prep` and `/week-prep` use qmd to find contextually relevant notes even when they don't contain exact keyword matches.
 
