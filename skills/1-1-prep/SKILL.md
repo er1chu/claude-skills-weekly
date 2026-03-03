@@ -10,7 +10,7 @@ Generate a briefing for an upcoming 1:1 meeting with cross-file context synthesi
 
 ## Arguments
 
-- Person name: The person you're meeting with (e.g., "maggie", "andy")
+- Person name: The person you're meeting with (e.g., "jane", "alex")
 - No argument: Check calendar for next 1:1 and prep for that
 
 ## Steps
