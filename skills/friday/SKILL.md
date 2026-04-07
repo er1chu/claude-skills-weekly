@@ -1,6 +1,6 @@
 ---
 name: friday
-description: End-of-week wrap-up for the weekly report. Use on Fridays, when closing out the week, or when the user says "friday", "week close", or "wrap up week".
+description: "Summarize completed tasks, compile wins and blockers, extract Slack decisions, and populate carry-forward items in the weekly report. Use on Fridays, when closing out the week, or when the user says 'friday', 'week close', 'wrap up week', or 'weekly summary'."
 allowed-tools: Read, Edit, Glob, Grep, mcp__playground-slack-mcp__get_messages
 ---
 
@@ -107,5 +107,4 @@ Found decision language in Slack this week:
 - Ask before adding items to Carry Forward when running interactively (user may want to drop them)
 - Keep summaries concise: one line per item
 - Add `📅` due dates to carried items when there's a clear deadline
-- **All output must go under `## Friday Wrap-Up`**. Never write directly into manually curated sections (Focus, Log, Decisions Made)
 - When running headlessly (via automation), make best judgment on what to include without prompting

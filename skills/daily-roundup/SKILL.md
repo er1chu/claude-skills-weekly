@@ -1,6 +1,6 @@
 ---
 name: daily-roundup
-description: Morning briefing combining email, yesterday's meetings, and Slack into one section appended to the weekly report
+description: "Summarize unread emails, extract key points from yesterday's meetings, pull Slack highlights, and append a consolidated briefing to the weekly report. Use when the user asks for a morning briefing, daily summary, daily digest, standup prep, or daily recap."
 allowed-tools: Read,Edit,Write,Glob,Grep,mcp__playground-slack-mcp__get_messages,mcp__gworkspace-mcp__read_mail,mcp__gworkspace-mcp__calendar_events,mcp__gworkspace-mcp__search_drive,mcp__gworkspace-mcp__read_file
 ---
 
@@ -158,8 +158,6 @@ Construct the full roundup section and append it to the weekly report. If a roun
 
 ## Notes
 
-- On Mondays, skip the meetings section. The `/monday` skill runs earlier and covers Monday context.
-- Meeting note auto-creation is lightweight: summary + next steps only. Full transcript import is left to manual review.
-- Focus on signal over noise. The goal is a 2-minute scan, not a comprehensive log.
-- Email filtering should be aggressive. When in doubt, skip it.
-- The idempotent section replacement means you can safely re-run this skill if a data source was temporarily unavailable.
+- On Mondays, skip the meetings section — `/monday` covers Monday context.
+- Meeting note auto-creation is lightweight: summary + next steps only.
+- Focus on signal over noise. Email filtering should be aggressive — when in doubt, skip it.

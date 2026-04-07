@@ -1,6 +1,6 @@
 ---
 name: 1-1-prep
-description: Prepare for a 1:1 meeting with context from person file, meeting history, and shared projects
+description: "Summarize past action items, draft agenda topics, and surface project updates for a 1:1 meeting. Use when the user asks to prepare for a 1:1, one-on-one, check-in, sync, or direct report meeting."
 allowed-tools: Read, Glob, Grep, Bash, mcp__gworkspace-mcp__calendar_events, mcp__playground-slack-mcp__get_messages, mcp__qmd__search, mcp__qmd__deep_search, mcp__qmd__vector_search
 ---
 
@@ -28,7 +28,8 @@ Generate a briefing for an upcoming 1:1 meeting with cross-file context synthesi
 
 3. **Semantic search for person context (qmd):**
    - Use `qmd_deep_search` MCP tool: query "discussions with [name] about projects decisions feedback", limit 10
-   - This finds notes mentioning the person even without explicit links
+   - Also run `qmd_search`: query "[name]", limit 10 for exact keyword mentions
+   - Bash fallback if MCP unavailable: `source ~/.zshrc && qmd query "conversations with [name]" -n 10 --md`
    - Look for implicit mentions, topics discussed, decisions made together
 
 4. **Check recent Slack context:**
@@ -60,20 +61,6 @@ Generate a briefing for an upcoming 1:1 meeting with cross-file context synthesi
 9. **Generate prep briefing:**
    - Output structured prep doc
    - Do not write to file (this is a read-only briefing)
-
-## qmd Tools
-
-Use these MCP tools for semantic search (preferred over Bash):
-
-- **`qmd_deep_search`**: query "conversations with [name]", limit 10 (hybrid: best quality)
-- **`qmd_deep_search`**: query "[name] feedback decisions reviews", limit 5
-- **`qmd_search`**: query "[name]", limit 10 (fast keyword search for exact mentions)
-
-Bash fallback (if MCP unavailable):
-```bash
-source ~/.zshrc && qmd query "conversations with [name]" -n 10 --md
-source ~/.zshrc && qmd search "[name]" -n 10 --md
-```
 
 ## Output Format
 
@@ -131,9 +118,7 @@ Based on history and open items:
 ## Notes
 
 - Focus on actionable context, not exhaustive history
-- Highlight anything overdue or potentially awkward
-- If person file is sparse, note that as "Consider updating [[person-name]] after this meeting"
-- Keep output scannable: this is pre-meeting prep, not a research paper
+- If person file is sparse, note "Consider updating [[person-name]] after this meeting"
 - If no meeting history exists, note this is a first/early 1:1
 
 ## Person File Schema
