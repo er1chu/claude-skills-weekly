@@ -1,6 +1,6 @@
 ---
 name: week-prep
-description: Generate a briefing with calendar, tasks, and attention flags. Use for "week prep", "briefing", or "what's on this week".
+description: "Summarize upcoming calendar events, highlight overdue tasks, and flag projects needing attention in a weekly briefing. Use when the user asks for 'week prep', 'briefing', 'what's on this week', 'weekly overview', or 'upcoming week'."
 allowed-tools: Read, Glob, Grep, Bash, mcp__gworkspace-mcp__calendar_events, mcp__playground-slack-mcp__get_messages, mcp__qmd__search, mcp__qmd__deep_search
 ---
 
@@ -8,12 +8,7 @@ allowed-tools: Read, Glob, Grep, Bash, mcp__gworkspace-mcp__calendar_events, mcp
 
 Generate a briefing for the current week with calendar overview, carry-forward items, due tasks, and projects needing attention.
 
-## Related Skills
-
-- `/monday`: Combined Monday flow (creates folder + briefing in one pass). **Recommended for Mondays.**
-- `/week-prep`: This skill. Generates briefing only (read-only, can run any day).
-
-This skill assumes the week folder already exists. If it doesn't, suggest running `/monday` first.
+> On Mondays, prefer `/monday` which creates the week folder + briefing together. This skill is read-only and can run any day but assumes the week folder exists.
 
 ## Steps
 
@@ -52,7 +47,8 @@ This skill assumes the week folder already exists. If it doesn't, suggest runnin
 
 6. **Semantic context for calendar (qmd):**
    - For each meeting with a person, use `qmd_search` MCP tool: query "[person name]", limit 3
-   - This surfaces recent context to prep for meetings
+   - Also run `qmd_deep_search`: query "blocked waiting on open items", limit 5
+   - Bash fallback if MCP unavailable: `source ~/.zshrc && qmd search "[person]" -n 5 --md`
    - Focus on people you're meeting this week
 
 7. **Check Slack activity (optional):**
@@ -69,19 +65,6 @@ This skill assumes the week folder already exists. If it doesn't, suggest runnin
 9. **Output the briefing:**
    - Display all sections in scannable format
    - Do not write to files (this is a read-only briefing)
-
-## qmd Tools
-
-Use these MCP tools for semantic context (preferred over Bash):
-
-- **`qmd_search`**: query "[person]", limit 5 (find recent notes about a person)
-- **`qmd_deep_search`**: query "blocked waiting on open items", limit 5 (find open items)
-
-Bash fallback (if MCP unavailable):
-```bash
-source ~/.zshrc && qmd search "[person]" -n 5 --md
-source ~/.zshrc && qmd query "blocked waiting on open items" -n 5 --md
-```
 
 ## Output Format
 
@@ -135,6 +118,3 @@ Based on your calendar, you have focus time available:
 - Keep the briefing scannable: prioritize structure over prose
 - Flag anything that looks urgent or overdue
 
-## Session Context Hint
-
-If you just ran `/monday` in this same conversation, reuse the previous week's report content from that execution rather than re-reading it. The carry-forward items were already extracted.

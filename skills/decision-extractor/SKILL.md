@@ -1,6 +1,6 @@
 ---
 name: decision-extractor
-description: Scan recent notes for decision language and offer to update project Decision Logs
+description: "Identify decision statements in recent notes, extract rationale, and append structured entries to project Decision Logs. Use when the user asks to review notes for decisions, update a decision log, track decisions, or extract ADRs."
 allowed-tools: Read, Edit, Glob, Grep, mcp__playground-slack-mcp__get_messages
 ---
 
@@ -17,9 +17,9 @@ Scan recent notes (weekly reports, meetings) for decision language and surface d
 ## Steps
 
 1. **Find files to scan:**
-   - Glob recent weekly reports based on time range
-   - Glob meeting notes in those week folders
-   - If project filter, narrow scope
+   - Glob recent weekly reports: `YYYY/w##-*/weekly-report-*.md` for the target time range
+   - Glob meeting notes: `YYYY/w##-*/meeting-*.md` in those week folders
+   - If project filter, narrow scope to files referencing that project
 
 2. **Scan vault for decision language:**
    Pattern match for phrases indicating decisions:
@@ -32,10 +32,9 @@ Scan recent notes (weekly reports, meetings) for decision language and surface d
    - "resolved to", "committed to"
 
 3. **Scan Slack for decisions (if --include-slack):**
-   - Use `mcp__playground-slack-mcp__get_messages` with action: `my_messages`
+   - Use `mcp__playground-slack-mcp__get_messages` with action: `my_messages`, count: 100
    - Time range: Match the vault time range argument
-   - Search sent messages and @mentions for same decision patterns
-   - These are "async decisions" that may not have made it to vault notes
+   - Search sent messages and @mentions for the same decision patterns from step 2
    - Skip gracefully if Slack MCP unavailable
 
 4. **Extract decision context:**
@@ -115,9 +114,9 @@ For Slack decisions, include channel name as context. Link to thread if availabl
 
 ## Notes
 
-- Don't add duplicates. Check existing Decision Log first.
-- If a project doesn't have a Decision Log section, offer to create one
-- For decisions that span multiple projects, log in the primary project and note the connection
-- "Context" should be brief (one sentence). Link to source file for details.
-- Ask before writing. This skill modifies files.
-- Some "decisions" are actually action items. Use judgment. Decisions are choices between options; actions are tasks to do.
+- Check existing Decision Log before adding — no duplicates.
+- If a project lacks a Decision Log section, offer to create one.
+- For cross-project decisions, log in the primary project and note the connection.
+- "Context" should be one sentence. Link to source file for details.
+- Ask before writing — this skill modifies files.
+- Distinguish decisions (choices between options) from action items (tasks to do).
